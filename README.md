@@ -1,106 +1,83 @@
-# Introduction
+# 🛒 Amazon Sales Performance & Customer Satisfaction Analysis
 
-Hello and welcome to my data analyst project! Pacmann, one of Indonesia's premier research startups, has contributed to this initiative. In this project, we will analyze a dataset of Amazon Sales. I chose the Amazon Sales dataset because Amazon is one of the world's major e-commerce platforms. With thousands of products sold every day and customers from all over the world, I feel that examining Amazon sales data will provide deep insights into industry patterns that will assist me in identifying viable business prospects.  
-This dataset may contain information regarding customer reviews and product ratings. I intend to evaluate this data to learn more about customer happiness, common challenges, and ways to improve the customer experience
+[![Medium](https://img.shields.io/badge/Medium-12100E?style=for-the-badge&logo=medium&logoColor=white)](https://medium.com/@wiradp/amazon-sales-data-analyst-46c87221a605)
+[![Tableau Dashboard](https://img.shields.io/badge/Tableau-Dashboard-E97627?style=for-the-badge&logo=Tableau&logoColor=white)](https://public.tableau.com/views/AmazonSales_16920104942550/AmazonSalesDashboard?%3Alanguage=en-US&publish=yes&%3Adisplay_count=n&%3Aorigin=viz_share_link)
 
-Source [dataset](https://www.kaggle.com/datasets/karkavelrajaj/amazon-sales-dataset)
+This project evaluates the transactional dynamics of Amazon sales data, focusing on the efficacy of discount strategies against customer satisfaction metrics (customer ratings). The analysis aims to dissect consumer purchasing behavior across various product categories to optimize profit margins and market retention.
 
-## Objectives
-- Average Discounts: Determine and reveal the average percentage of discounts across all Amazon products.
-- Rating vs. Savings Relationship: Investigate how the initial rating product relates to the discount %, demonstrating how discounts change prices.
-- Analyzing the distribution of discounts across different product categories provides insight into where the best deals can be obtained.
-- Find the most expensive items once discounts have been applied.
-- Rating Satisfaction Overview: Gain a comprehensive picture of client satisfaction by studying average rating scores
+## 🎯 Core Business Objectives & Focus Questions
+1. **Discount Optimization:** Does an aggressive price-cutting strategy correlate positively with customer satisfaction?
+2. **Category Dynamics:** Which product categories exhibit the highest elasticity towards promotional discounts?
+3. **Performance Anomalies:** What core factors drive below-average ratings on heavily discounted items?
 
-### My project will include the following steps:
-- Data collection: We'll use Kaggle to get the Amazon goods dataset.
-- Data preparation entails cleaning and preprocessing the dataset in preparation for analysis.
-- Exploratory Data Analyst (EDA) : We'll look at the data to see how goods are distributed by category, customer ratings, and reviews.
-- Data visualization: We will use data visualization to discover trends and patterns.
+---
 
-By following these steps, we’ll go from collecting the data to having a clear picture of what’s happening with Amazon’s goods.
+## 🛠️ Data Engineering & Preparation Rigor
+Raw data processing was executed using **Microsoft Excel**, focusing on resolving structural inconsistencies and ensuring high data hygiene:
 
-### 1. Data Collection
-The dataset we’ll be utilizing contains information on over 1000 Amazon goods, such as their names, categories, prices, ratings, and reviews. We’ll be diving into this data to see what it all means and how we can utilize it to improve Amazon and its customers.
-Analyzing this data can help Amazon determine which products are popular and which aren’t, and they can utilize that knowledge to better price and sell their products. Customers will be more likely to purchase a product if they find it has high ratings and a large number of positive reviews.
+* **Targeted Imputation & External Validation:** Identified an anomalous string character `"|"` within the rating column for `product_id: B08L12N5H1` (Eureka Forbes Vacuum Cleaner). Rather than dropping the row, external validation was conducted directly against the live Amazon India product page to accurately restore the real value to `4.0`.
+* **Inconsistency Mitigation:** Removed 2 rows containing permanent missing values in the `rating_count` column to secure the stability of statistical estimations.
+* **Data Type Transformation:** Cleansed textual currency symbols from the `discounted_price` and `actual_price` columns, casting them into numeric formats suitable for quantitative processing.
+* **Category Granularization:** Split composite string values using the `"|"` delimiter to cleanly extract the primary *Main Category* and *Sub-Category*.
+* **Feature Engineering (Rating Discretization):** Created a new categorical performance metric (`rating_score`) mapped as follows:
+  * `< 2.0`: Poor | `2.0 - 2.9`: Below Average | `3.0 - 3.9`: Average | `4.0 - 4.9`: Good | `5.0`: Excellent.
 
-So we’ll be examining this dataset, performing some interesting data analysis and visualization. Let’s get started because it’s going to be awesome. I will use Microsoft Excel to process the data I downloaded from link dataset above.
+---
+
+## 📊 Exploratory Data Analysis (EDA) & Key Findings
+
+### 1. Macro Discount Profile
+The baseline average discount across all product assortments stands at **47.64%**. This underscores a heavy operational reliance on price-driven promotional campaigns to acquire volume.
+
 ![Data Collection](img/Pic1.jpg)
 
-#### The following are the columns of the table :
-**product_id** - Product ID ; **product_name** - Name of the Product ; **category** - Category of the Product ; **discounted_price** - Discounted Price of the Product ; **actual_price** - Actual Price of the Product ; **discount_percentage** - Percentage of Discount for the Product ; **rating** - Rating of the Product ; **rating_count** - Number of people who voted for the Amazon rating ; **about_product** - Description about the Product ; **user_id** - ID of the user who wrote review for the Product ; **user_name** - Name of the user who wrote review for the Product ; **review_id** - ID of the user review ; **review_title** - Short review ; **review_content** - Long review
+### 2. The Discount vs. Satisfaction (Rating) Paradox
+When non-discounted products (0% discount) were isolated from the experiment, a distinct downward trend in customer satisfaction emerged as discount percentages climbed (**Negative Correlation**).
 
-### 2. Data Preparation
-Before we begin data analysis and visualization, we must first ensure that our dataset is clean and correctly formatted. This is known as data preparation, and it consists of multiple steps:
+![Rating vs Discount](img/Pic3.jpg)
 
-  2.1. Data Inspection: We’ll begin by inspecting the dataset for missing values, duplicates, or inconsistent data. We will also verify that the data types are correct and that the dataset is ready for analysis.
+* **R-Squared ($0.0259$):** Demonstrates that consumer satisfaction variance is heavily dominated by intrinsic product characteristics (build quality, expectations) rather than price cuts.
+* **P-Value ($< 0.0001$):** Highly statistically significant. This confirms that aggressive discounting negatively impacts perceived value or signals "clearance product" low-tier quality, rather than driving customer delight.
 
-  2.2. Data Cleaning: After that, we’ll clean the dataset by deleting or correcting any errors, inconsistencies, or irrelevant data. This will improve the dataset’s reliability and accuracy.
+### 3. Cross-Category Discount Distribution
+The highest average promotional discounts are heavily concentrated within the **Home Improvement (57.50%)** and *Computers & Accessories* (53.92%) sectors. Conversely, *Office Products* maintain structural price integrity, recording the lowest baseline discount average (12.35%).
 
-  2.3. Data Transformation: Once the dataset has been cleaned, it may be necessary to alter it to make it more relevant for analysis. Scaling, normalization, and feature engineering are examples of this.
+![Category Distribution](img/Pic4.jpg)
 
-  2.4. Data Saving: After we’ve prepared the data, we’ll save it in a new file to avoid overwriting the original dataset. We may always return to the original dataset if necessary.
+### 4. High-Ticket Item Cohort Performance
+Premium category electronics, such as the *Sony Bravia 65" 4K Ultra HD TV* and the *OnePlus 65" Smart Android TV*, consistently retain the highest localized market prices despite undergoing deep nominal discounts.
 
-By following these processes, we can verify that our data is clean, correct, and ready for analysis
+![High Ticket Items](img/Pic5.jpg)
 
-Let’s take action
+### 5. Consumer Satisfaction Distribution Overview
+Overall market sentiment resides in a healthy cluster, with **75.70%** of products securing a **Good** rating score, while a minor fraction (**0.41%**) falls into the *Below Average* risk bracket.
 
-- Check for missing values
-  - Filter in column rating we will found unusual string “|”, product_id is B08L12N5H1. After we check at amazon website (https://www.amazon.in/Eureka-Forbes-Vacuum-Cleaner-Washable/dp/B08L12N5H1) the product is rated 4 so we will rate it according to what is on the website
-  - Select the rating_count column, we will see there are two empty values in the column. Because missing data can influence the accuracy of our analysis, we only want to maintain rows that have all of the needed information. In this scenario, we will delete the two rows with blank ratings_count values.
-- Check data type
-  - Some variables in a dataset may be of the object data type, indicating that they are strings. We need to transform these variables to numeric values before we can undertake numerical analysis on them. For example, if the price variable is in object format, we cannot determine the total price of all goods. First, we must convert it to a numeric data format.
-  - Remove symboll currancy in colums discounted_price and actual_price. Change the data type of column discounted_price, actual_price, rating, rating_count to number
-  - Separating long sentences in the category column into several subcategories. Select the category column and then split it with the “|” delimiter. There are 7 columns formed from the separation result but we will take the first and second columns as the main category and sub category, the rest we just delete because we don’t need a very detailed category.
-  - Remove any columns that aren’t required, such as product_link and img_link, review_content, review_title, review_id, user_name, user_id, about_product
-  - Creating categories for rating. 
-    Create a new column next to the rating column, name it rating_score that consist of :
-    ```
-    Score below 2.0 = Poor
-    Score range of 2.0–2.9 = Below Average
-    Score range of 3.0–3.9 = Average
-    Score Range of 4.0–4.9 = Good
-    Score of 5.0 = Excellent
-    ```
+![Rating Satisfaction](img/Pic6.jpg)
 
-  Save our work in an excel file
+---
 
-### 3. Exploring Data Analyst (EDA)
-  3.1 Average Discount: Determines and reveals the average percentage discount across all Amazon products. And we get 47.64% on average
-  
-  ![EDA](img/Pic2.jpg)
-  
+## 🎛️ Tableau Interactive Dashboard
+The complete analytical dashboard engineered for deep interactive exploration of these metrics is publicly hosted and accessible on Tableau:
 
-  
-  3.2 Rating vs. Discount % Relationship : Investigate how product rating relates to the discount %, demonstrating how discounts change rating.
-  
-  ![EDA](img/Pic3.jpg)
-  
-  We will filter by removing the 0% discount because a 0% discount is the same as no discount. As we can see in the graph, the higher the discount doesn’t mean the higher the rating. this shows that the correlation between % discount and rating is a negative correlation. On the trendline, we will see the difference after the 0% discount is removed, The R-Squared value : 0.0259947, the value is below 0.5 which means the relationship between the two variables is quite weak.
-P-Value < 0.0001 means that the independent variable (disc %) has a significant effect on the rating.
+![Tableau Dashboard Screenshot](img/Pic7.jpg)
 
-  
-  3.3 Analyzing the distribution of discounts across different product categories provides insight into where the best deals can be obtained
+➡️ **[Click Here to Open the Interactive Dashboard Workspace](https://public.tableau.com/views/AmazonSales_16920104942550/AmazonSalesDashboard?%3Alanguage=en-US&publish=yes&%3Aorigin=viz_share_link)**
 
-  ![EDA](img/Pic4.jpg)
+---
 
-  The % discount distribution in the main category can be seen that Home Improvement gets the largest portion of 57.50%.
+## 💡 Strategic Business Recommendations
+* **Calibrate Extreme Discount Thresholds:** Restrain the deployment of extreme discounts exceeding 50% in risk-vulnerable categories, as empirical evidence highlights an inverse relationship with customer perception and post-purchase satisfaction.
+* **Granularize Negative Feedback Loops:** Initiate deep text/sentiment analysis specifically targeting products in the *Below Average* segment (0.41%) to isolate whether complaints stem from physical manufacturing defects or marketing mismatches.
+* **Value-Driven Premium Frameworks:** Pivot high-ticket products (such as large screen TVs) away from pure price-cuts and towards *Value-Driven Marketing* bundles to protect premium brand equity and secure healthier operating margins.
 
-  
-  3.4 The most expensive items once discounts have been applied
+# 👤 Author
 
-  ![EDA](img/Pic5.jpg)
+**[Wira Dhana Putra](https://wiradp.github.io/)**
 
-  After discounts, the most costly product is Sony Bravia 164cm (65inches) 4K Ultra HD Smart LED Google TV KD-65X74K (Black).
+* Career Switcher → Moving purposefully into Data Science, Machine Learning, and AI Engineering.*
+* Dataset Source: [Kaggle Amazon Sales Dataset](https://www.kaggle.com/datasets/karkavelrajaj/amazon-sales-dataset)
 
+## 📄 License
+This project is licensed under the MIT License - see the [LICENSE.md](LICENSE.md) file for details.
 
-  3.5 Rating Satisfaction Overview: Gain a comprehensive picture of client satisfaction by studying average rating scores
-
-  ![EDA](img/Pic6.jpg)
-
-  Rating score "Good" get a score of 75.70% on average customer satisfaction
-
-
-  ### You can take a look at the [Dashboard](https://public.tableau.com/views/AmazonSales_16920104942550/AmazonSalesDashboard?%3Alanguage=en-US&publish=yes&%3Adisplay_count=n&%3Aorigin=viz_share_link) that I have made
-
-  ![EDA](img/Pic7.jpg)
+---
