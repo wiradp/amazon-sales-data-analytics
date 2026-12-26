@@ -1,0 +1,207 @@
+{
+  "quality": {
+    "rows": 1465,
+    "unique product_id": 1351,
+    "extra rows from repeated ids": 114,
+    "fully identical rows (loaded columns)": 81,
+    "missing rating": 0,
+    "missing rating_count": 2,
+    "discount stated vs computed differs > 1 point": 0,
+    "discounted price above actual price": 0,
+    "rows with 0% discount": 49
+  },
+  "products": 1351,
+  "discount_vs_rating": {
+    "all products": {
+      "n": 1351.0,
+      "pearson r": -0.16140021682531455,
+      "spearman rho": -0.1488853106737551,
+      "slope per 10 points": -0.02218274135400811,
+      "R2": 0.02605002999125855
+    },
+    "without 0% discount": {
+      "n": 1304.0,
+      "pearson r": -0.13665736527170447,
+      "spearman rho": -0.12352589237700802,
+      "slope per 10 points": -0.02032553750852992,
+      "R2": 0.01867523548300406
+    },
+    "one per shared rating pool": {
+      "n": 1197.0,
+      "pearson r": -0.16930479451978125,
+      "spearman rho": -0.15954445066640485,
+      "slope per 10 points": -0.024322467279699955,
+      "R2": 0.028664113447385352
+    }
+  },
+  "r_interval_95": [
+    -0.2104038439734636,
+    -0.11402663273346476
+  ],
+  "by_discount_band": {
+    "0%": {
+      "count": 47,
+      "mean": 4.238297872340425,
+      "median": 4.3,
+      "share rated below 4.0 (%)": 10.638297872340425
+    },
+    "1-20%": {
+      "count": 129,
+      "mean": 4.141860465116279,
+      "median": 4.1,
+      "share rated below 4.0 (%)": 18.6046511627907
+    },
+    "21-40%": {
+      "count": 329,
+      "mean": 4.1255319148936165,
+      "median": 4.1,
+      "share rated below 4.0 (%)": 19.756838905775076
+    },
+    "41-60%": {
+      "count": 469,
+      "mean": 4.070788912579958,
+      "median": 4.1,
+      "share rated below 4.0 (%)": 28.35820895522388
+    },
+    "61-80%": {
+      "count": 326,
+      "mean": 4.065644171779141,
+      "median": 4.1,
+      "share rated below 4.0 (%)": 27.914110429447852
+    },
+    "81-100%": {
+      "count": 51,
+      "mean": 3.9725490196078432,
+      "median": 4.0,
+      "share rated below 4.0 (%)": 43.13725490196079
+    }
+  },
+  "trendline_units": {
+    "one row per listing entry": {
+      "n": 1414.0,
+      "slope per 100 points": -0.18856750074384324,
+      "R2": 0.016930052689927817
+    },
+    "one row per product": {
+      "n": 1302.0,
+      "slope per 100 points": -0.20200215745673555,
+      "R2": 0.018709731454902286
+    },
+    "one point per (discount, rating) pair": {
+      "n": 614.0,
+      "slope per 100 points": -0.2705443928638561,
+      "R2": 0.025994691853680897
+    }
+  },
+  "by_category": {
+    "Electronics": {
+      "products": 490,
+      "mean_discount": 49.910204081632656,
+      "median_discount": 52.0,
+      "q25": 31.0,
+      "q75": 67.0,
+      "mean_rating": 4.0777551020408165,
+      "comparable": true
+    },
+    "Home&Kitchen": {
+      "products": 448,
+      "mean_discount": 40.120535714285715,
+      "median_discount": 41.5,
+      "q25": 28.0,
+      "q75": 53.0,
+      "mean_rating": 4.040625,
+      "comparable": true
+    },
+    "Computers&Accessories": {
+      "products": 375,
+      "mean_discount": 53.224,
+      "median_discount": 56.0,
+      "q25": 40.0,
+      "q75": 66.0,
+      "mean_rating": 4.153866666666667,
+      "comparable": true
+    },
+    "OfficeProducts": {
+      "products": 31,
+      "mean_discount": 12.35483870967742,
+      "median_discount": 5.0,
+      "q25": 0.0,
+      "q75": 17.5,
+      "mean_rating": 4.309677419354839,
+      "comparable": true
+    },
+    "HomeImprovement": {
+      "products": 2,
+      "mean_discount": 57.5,
+      "median_discount": 57.5,
+      "q25": 57.25,
+      "q75": 57.75,
+      "mean_rating": 4.25,
+      "comparable": false
+    },
+    "MusicalInstruments": {
+      "products": 2,
+      "mean_discount": 46.0,
+      "median_discount": 46.0,
+      "q25": 39.0,
+      "q75": 53.0,
+      "mean_rating": 3.9,
+      "comparable": false
+    },
+    "Car&Motorbike": {
+      "products": 1,
+      "mean_discount": 42.0,
+      "median_discount": 42.0,
+      "q25": 42.0,
+      "q75": 42.0,
+      "mean_rating": 3.8,
+      "comparable": false
+    },
+    "Health&PersonalCare": {
+      "products": 1,
+      "mean_discount": 53.0,
+      "median_discount": 53.0,
+      "q25": 53.0,
+      "q75": 53.0,
+      "mean_rating": 4.0,
+      "comparable": false
+    },
+    "Toys&Games": {
+      "products": 1,
+      "mean_discount": 0.0,
+      "median_discount": 0.0,
+      "q25": 0.0,
+      "q75": 0.0,
+      "mean_rating": 4.3,
+      "comparable": false
+    }
+  },
+  "within_category": {
+    "Electronics": {
+      "n": 490.0,
+      "r": -0.1926921236490801,
+      "95% low": -0.26832969722108796,
+      "95% high": -0.11701489926144873
+    },
+    "Home&Kitchen": {
+      "n": 448.0,
+      "r": -0.23826811450708088,
+      "95% low": -0.32001643950058006,
+      "95% high": -0.14426423772687977
+    },
+    "Computers&Accessories": {
+      "n": 375.0,
+      "r": -0.10255569492248318,
+      "95% low": -0.21979504038323844,
+      "95% high": 0.012401241548148827
+    },
+    "OfficeProducts": {
+      "n": 31.0,
+      "r": -0.13510178303268136,
+      "95% low": -0.4295894058097563,
+      "95% high": 0.23762254734290533
+    }
+  },
+  "r_large_pooled": -0.16178990506262123,
+  "r_large_within": -0.1819312344083848
+}
