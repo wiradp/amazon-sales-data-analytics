@@ -58,6 +58,10 @@ Same filters as the old chart (discount above 0%, rating count present), three d
 
 Only the last row matches the old label (-0.271, R² 0.026). The likely cause is that the chart merged products with the same discount and rating into one mark.
 
+In the chart below, bubble size shows how many products share one position (up to 14).
+
+![Lines fitted on dots and on products](output/dots_vs_products.png)
+
 ## Method choices
 
 - **One row per product.** 1,465 rows hold 1,351 products. For repeated IDs, the row with the highest rating count is kept. Three other rules give almost the same result.
@@ -87,7 +91,7 @@ pip install -r requirements.txt
 python amazon_analysis.py
 ```
 
-`amazon_analysis.ipynb` shows the same steps with notes. Results are written to `output/`, including `metrics.json`.
+`amazon_analysis.ipynb` shows the same steps and explains each calculation, chart and table. Results are written to `output/`: `metrics.json` and all figures, including the table images used in the article.
 
 SHA-256 of the data file used: `4ba126c4ba8edd35e62e94ce1c853073d832de380184ab4f5f97d1e314882c77`
 
